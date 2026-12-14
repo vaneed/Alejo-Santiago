@@ -1,0 +1,45 @@
+GRUPO CAMACHOS | MENÚ Y PEDIDOS
+
+Descomprime todo el ZIP. Necesitas Java 17 o superior y MySQL 8.
+El archivo Camachos.jar incluye la interfaz y el servidor.
+
+1. Prepara la base en MySQL Workbench.
+   Para una instalación nueva, ejecuta database/IA2Database_original.txt
+   como SQL y después database/03_productos_menu_camachos.sql.
+   La carga inicial usa 50 unidades de prueba por producto.
+   Revisa existencias y precios antes de aceptar pedidos reales.
+
+   Si ya tienes la base, conserva tus datos. Comprueba las tablas
+   categorias, productos, pedido y detalle_pedido. Usa el script 02
+   solo si faltan las tablas de pedidos. El script 03 añade productos
+   faltantes y actualiza las descripciones de las categorías.
+
+2. Desde la carpeta CamachosApp, configura la conexión en la terminal.
+   Por defecto se usa localhost, puerto 3306 y base camachos.
+   Sustituye usuario y clave por los tuyos.
+
+   Windows PowerShell
+   $env:DB_USERNAME="usuario"
+   $env:DB_PASSWORD="clave"
+   java -jar Camachos.jar
+
+   macOS o Linux
+   export DB_USERNAME="usuario"
+   export DB_PASSWORD="clave"
+   java -jar Camachos.jar
+
+   Para otra dirección, configura también DB_URL con la URL JDBC.
+
+3. Abre http://localhost:8080 cuando termine de arrancar.
+   Pulsa una ficha, elige la cantidad y añade al carrito. En MI PEDIDO
+   puedes buscar por nombre o categoría, editar cantidades y confirmar
+   la entrega. El sistema registra la forma de pago sin cobrar en línea.
+
+Las fichas se asocian por nombre y categoría. Los productos adicionales
+de la base también están disponibles en el buscador de MI PEDIDO.
+Las fotos y el fondo se incluyen en media. Se conservan las imágenes
+genéricas originales donde faltaba la foto. Algunas fuentes y el enlace
+de WhatsApp dependen de internet.
+
+Para modificar el código usa JDK 17 y Maven. Ejecuta mvn clean package
+y usa el nuevo archivo target/camachos-1.0.0.jar tras cada cambio.
