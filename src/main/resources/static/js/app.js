@@ -90,17 +90,43 @@ function searchMenu(){
 }
 search.addEventListener("input",searchMenu);
 
+function syncQuantity(input){
+ const value=input.valueAsNumber;
+ input.parentElement.querySelector(".qty-down").disabled=input.disabled||value<=1;
+ input.parentElement.querySelector(".qty-up").disabled=input.disabled||value>=Number(input.max);
+}
+
+function setupQuantity(input){
+ for(const [direction,label,symbol] of [["down","Restar una unidad","−"],["up","Sumar una unidad","+"]]){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="qty-"+direction;
+  button.textContent=symbol;
+  button.setAttribute("aria-label",label);
+  button.disabled=true;
+  button.addEventListener("click",()=>{
+   if(direction==="up")input.stepUp();
+   else input.stepDown();
+   syncQuantity(input);
+  });
+  if(direction==="up")input.after(button);
+  else input.before(button);
+ }
+ input.addEventListener("input",()=>syncQuantity(input));
+}
+
 function updateStock(){
  searchMenu();
  for(const [form,p] of catalog){
   const available=p?Math.max(0,p.stock-(cart[p.idProducto]?.cantidad||0)):0;
-  const button=form.querySelector("button");
+  const button=form.querySelector(".single_add_to_cart_button");
   button.disabled=!available;
   button.textContent=available?"Añadir al carrito":p?.stock?"Máximo en el carrito":"Agotado";
   const input=form.elements.quantity;
   input.max=available;
   input.disabled=!available;
   if(input.valueAsNumber>available)input.value=1;
+  syncQuantity(input);
  }
 }
 for(const card of cards){
@@ -108,6 +134,7 @@ for(const card of cards){
  const link=card.querySelector(".woocommerce-LoopProduct-link");
  link.addEventListener("click",e=>{e.preventDefault();preview.click()});
  const form=card.querySelector("form.cart");
+ setupQuantity(form.elements.quantity);
  form.addEventListener("submit",e=>{
   e.preventDefault();
   const p=catalog.get(form);
